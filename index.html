@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple interactive to-do list that saves tasks in your browser.">
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <p class="eyebrow">STAY ORGANIZED</p>
+      <h1>My To-Do List</h1>
+      <p class="subtitle">A little progress every day adds up.</p>
+    </header>
+
+    <section class="todo-card" aria-label="To-do list">
+      <form id="todo-form" class="todo-form">
+        <label class="sr-only" for="task-input">Enter a task</label>
+        <input id="task-input" type="text" placeholder="What needs to be done?" maxlength="120" autocomplete="off">
+        <button type="submit" class="add-button">Add task</button>
+      </form>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <div class="list-heading">
+        <h2>Your tasks</h2>
+        <span id="task-count" class="task-count">0 tasks</span>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✓</span>
+        <p>No tasks yet</p>
+        <span>Add a task above to get started.</span>
+      </div>
+
+      <footer class="list-footer">
+        <span id="remaining-count">0 remaining</span>
+        <button id="clear-completed" type="button" class="clear-button">Clear completed</button>
+      </footer>
+    </section>
+
+    <p class="storage-note">Your tasks are saved in this browser automatically.</p>
+  </main>
+</body>
+</html>
